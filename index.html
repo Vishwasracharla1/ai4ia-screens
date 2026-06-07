@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>AI4IA 2026 — Knowledge Synthesis Platform</title>
+  <meta name="description" content="AI4IA 2026: Curated Conference Platform — 420+ speaker segments across AI4IA editions 1–6."/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<div id="screen-app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <svg width="26" height="26" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="24" fill="#1A6BCC"/>
+        <path d="M12 24L24 14L36 24L24 34L12 24Z" fill="white" opacity="0.85"/>
+        <circle cx="24" cy="24" r="5" fill="#93C5FD"/>
+      </svg>
+      <div class="sidebar-brand-text">
+        <span class="sidebar-title">AI4IA 2026</span>
+        <span class="sidebar-subtitle">Knowledge Platform</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav"></nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar" id="user-avatar">SK</div>
+        <div class="user-info">
+          <span class="user-name" id="user-name">Sofia Kaur</span>
+          <span class="user-role" id="user-role-label">Content Curator</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle-btn" onclick="toggleSidebar()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div>
+          <h2 class="page-title" id="page-title">Dashboard</h2>
+          <nav class="breadcrumb" id="breadcrumb"><span>AI4IA 2026</span><span class="bc-sep">/</span><span class="bc-active">Dashboard</span></nav>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-bar">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" placeholder="Search videos, speakers, themes..." id="global-search" onkeyup="handleGlobalSearch(event)"/>
+        </div>
+        <div class="persona-switcher">
+          <label class="persona-label">View as</label>
+          <select id="persona-select" onchange="switchPersona(this.value)">
+            <option value="curator">Content Curator</option>
+            <option value="admin">Super Admin</option>
+            <option value="sponsor">UNESCO Sponsor</option>
+            <option value="reviewer">WGIA Reviewer</option>
+            <option value="technical">Technical Volunteer</option>
+            <option value="rights">Rights Manager</option>
+            <option value="producer">Conference Producer</option>
+            <option value="policy">Policy Team</option>
+            <option value="public">Public Audience</option>
+          </select>
+        </div>
+        <button class="topbar-icon-btn" onclick="toggleNotifications()" id="notif-btn" style="position:relative">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-dot" id="notif-dot"></span>
+        </button>
+        <button class="topbar-icon-btn" onclick="toggleDarkMode()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- PANELS -->
+    <div class="panels-container">
+
+      <!-- ===== 1. DASHBOARD ===== -->
+      <div class="panel active" id="panel-dashboard">
+        <div class="panel-inner">
+          <div class="welcome-banner">
+            <div>
+              <h3>AI4IA 2026 — Knowledge Synthesis Platform</h3>
+              <p>Curating 7 years of intellectual capital into the Relay of Ideas</p>
+            </div>
+            <div class="conference-countdown">
+              <span class="countdown-label">Conference</span>
+              <span class="countdown-date">Oct 15, 2026</span>
+              <span class="countdown-days">131 days</span>
+            </div>
+          </div>
+
+          <!-- KPI Row 1: Archive -->
+          <div class="kpi-section-label">Archive Assets</div>
+          <div class="kpi-grid kpi-4">
+            <div class="kpi-card" onclick="navigateTo('library')">
+              <span class="kpi-num">420</span><span class="kpi-label">Total Archive Assets</span><span class="kpi-sub">Main + satellite recordings</span>
+            </div>
+            <div class="kpi-card" onclick="navigateTo('library')">
+              <span class="kpi-num">269</span><span class="kpi-label">Trimmed Clips</span><span class="kpi-sub">Silence removed, segmented</span>
+            </div>
+            <div class="kpi-card" onclick="navigateTo('satellite-events')">
+              <span class="kpi-num">142</span><span class="kpi-label">Satellite Recordings</span><span class="kpi-sub">45+ countries</span>
+            </div>
+            <div class="kpi-card" onclick="navigateTo('library')">
+              <span class="kpi-num">278</span><span class="kpi-label">Main Sessions</span><span class="kpi-sub">AI4IA editions 1–6</span>
+            </div>
+          </div>
+
+          <!-- KPI Row 2: Production -->
+          <div class="kpi-section-label">Production Status</div>
+          <div class="kpi-grid kpi-4">
+            <div class="kpi-card" onclick="navigateTo('processing')">
+              <span class="kpi-num">317</span><span class="kpi-label">AI Processed</span><span class="kpi-sub">75% of archive</span>
+            </div>
+            <div class="kpi-card warn" onclick="navigateTo('review-queue')">
+              <span class="kpi-num">84</span><span class="kpi-label">Pending Review</span><span class="kpi-sub">Needs editorial attention</span>
+            </div>
+            <div class="kpi-card success" onclick="navigateTo('review-queue')">
+              <span class="kpi-num">196</span><span class="kpi-label">Ready for Relay</span><span class="kpi-sub">Approved clips</span>
+            </div>
+            <div class="kpi-card danger" onclick="navigateTo('blocked-clips')">
+              <span class="kpi-num">47</span><span class="kpi-label">Rights Blocked</span><span class="kpi-sub">Consent pending/denied</span>
+            </div>
+          </div>
+
+          <!-- KPI Row 3: Curation -->
+          <div class="kpi-section-label">Curation Progress</div>
+          <div class="kpi-grid kpi-4">
+            <div class="kpi-card" onclick="navigateTo('themes')">
+              <span class="kpi-num">7/7</span><span class="kpi-label">Themes Active</span><span class="kpi-sub">All themes covered</span>
+            </div>
+            <div class="kpi-card" onclick="navigateTo('themes')">
+              <span class="kpi-num">18/25</span><span class="kpi-label">Chapters Populated</span><span class="kpi-sub">72% complete</span>
+            </div>
+            <div class="kpi-card" onclick="navigateTo('relay-builder')">
+              <span class="kpi-num">12</span><span class="kpi-label">Relay Storylines</span><span class="kpi-sub">4 approved by WGIA</span>
+            </div>
+            <div class="kpi-card" onclick="navigateTo('programme')">
+              <span class="kpi-num">5/11</span><span class="kpi-label">Programme Sections</span><span class="kpi-sub">Approved & ready</span>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="card">
+              <div class="card-header"><span class="card-title">Theme Completion</span><button class="btn-link" onclick="navigateTo('themes')">View all</button></div>
+              <div id="theme-progress-list"></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-title">Recent Activity</span><button class="btn-link" onclick="refreshActivity()">Refresh</button></div>
+              <div id="activity-feed"></div>
+            </div>
+          </div>
+
+          <div class="card mt-4">
+            <div class="card-header"><span class="card-title">Milestone Tracker</span><button class="btn btn-sm btn-primary" onclick="showModal('modal-milestone')">Add Milestone</button></div>
+            <div id="milestone-track"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 2. MASTER VIDEO LIBRARY ===== -->
+      <div class="panel" id="panel-library">
+        <div class="panel-inner">
+          <div class="panel-toolbar">
+            <div class="toolbar-left">
+              <select onchange="filterLibrary()" id="flt-theme"><option value="">All Themes</option><option value="T1">T1 — Ethics &amp; Governance</option><option value="T2">T2 — Information Access</option><option value="T3">T3 — Equity &amp; Inclusion</option><option value="T4">T4 — Health &amp; Science</option><option value="T5">T5 — Disinformation</option><option value="T6">T6 — Education</option><option value="T7">T7 — Law &amp; Rights</option></select>
+              <select onchange="filterLibrary()" id="flt-year"><option value="">All Years</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option></select>
+              <select onchange="filterLibrary()" id="flt-status"><option value="">All Statuses</option><option>Approved</option><option>Pending Review</option><option>Transcribing</option><option>Failed</option><option>Consent Pending</option></select>
+              <select onchange="filterLibrary()" id="flt-type"><option value="">All Types</option><option>Main</option><option>Satellite</option></select>
+              <button class="btn btn-sm btn-outline" onclick="toggleAdvancedFilters()">Advanced Filters</button>
+            </div>
+            <div class="toolbar-right">
+              <button class="btn btn-sm btn-outline" onclick="exportLibrary()">Export CSV</button>
+              <button class="btn btn-sm btn-primary" onclick="navigateTo('import-wizard')">Import Videos</button>
+            </div>
+          </div>
+
+          <!-- Advanced Filter Drawer -->
+          <div class="adv-filter-drawer" id="adv-filter-drawer">
+            <div class="adv-filter-grid">
+              <div class="form-group"><label>Chapter</label>
+                <select id="flt-chapter" onchange="filterLibrary()"><option value="">All Chapters</option><option>Foundations of AI Ethics &amp; Philosophy</option><option>AI Governance Models &amp; Oversight</option><option>Policy, Regulation &amp; Legal Frameworks</option><option>International AI Governance</option><option>Open Data &amp; Information Accessibility</option><option>AI &amp; Journalism / Media Integrity</option><option>Media Freedom &amp; AI Risks</option><option>Digital Inclusion &amp; Access Gaps</option><option>Gender, Diversity &amp; AI</option><option>AI in Healthcare &amp; Medicine</option><option>Disinformation Detection</option><option>Deepfakes &amp; Synthetic Media</option><option>AI Literacy &amp; Education</option><option>Human Rights &amp; AI</option><option>Privacy &amp; Data Protection</option></select>
+              </div>
+              <div class="form-group"><label>Region</label>
+                <select id="flt-region" onchange="filterLibrary()"><option value="">All Regions</option><option>Sub-Saharan Africa</option><option>East Africa</option><option>West Africa</option><option>Southern Africa</option><option>MENA</option><option>Europe</option><option>South Asia</option><option>East Asia</option><option>Southeast Asia</option><option>Latin America</option><option>North America</option><option>Global</option></select>
+              </div>
+              <div class="form-group"><label>Consent Status</label>
+                <select id="flt-consent" onchange="filterLibrary()"><option value="">All</option><option>Cleared</option><option>Pending</option><option>Denied</option></select>
+              </div>
+              <div class="form-group"><label>Transcript Status</label>
+                <select id="flt-transcript" onchange="filterLibrary()"><option value="">All</option><option>Completed</option><option>Pending</option><option>Failed</option></select>
+              </div>
+              <div class="form-group"><label>Min Duration (min)</label>
+                <input type="number" id="flt-dur-min" placeholder="e.g. 5" onchange="filterLibrary()"/>
+              </div>
+              <div class="form-group"><label>Max Duration (min)</label>
+                <input type="number" id="flt-dur-max" placeholder="e.g. 60" onchange="filterLibrary()"/>
+              </div>
+              <div class="form-group"><label>Speaker</label>
+                <input type="text" id="flt-speaker" placeholder="Speaker name..." oninput="filterLibrary()"/>
+              </div>
+              <div class="form-group"><label>Multi-Theme</label>
+                <select id="flt-multitheme" onchange="filterLibrary()"><option value="">All</option><option value="yes">Multi-Theme Only</option><option value="no">Single Theme Only</option></select>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn btn-sm btn-primary" onclick="filterLibrary()">Apply Filters</button>
+              <button class="btn btn-sm btn-outline" onclick="clearFilters()">Clear All</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th><input type="checkbox" onchange="selectAll(this)"/></th>
+                  <th onclick="sortTable('title')">Title</th>
+                  <th onclick="sortTable('year')">Year</th>
+                  <th>Edition</th>
+                  <th>Speaker</th>
+                  <th>Type</th>
+                  <th>Region</th>
+                  <th>Language</th>
+                  <th>Theme</th>
+                  <th>Primary Chapter</th>
+                  <th>Multi-Theme</th>
+                  <th>Duration</th>
+                  <th>Audio Quality</th>
+                  <th>Transcript</th>
+                  <th>AI Confidence</th>
+                  <th>Consent</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="library-tbody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span id="lib-count">Showing 0 videos</span>
+            <div class="pagination" id="lib-pagination"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 3. IMPORT WIZARD ===== -->
+      <div class="panel" id="panel-import-wizard">
+        <div class="panel-inner">
+          <div class="wizard-container">
+            <div class="wizard-steps">
+              <div class="wiz-step active" id="wstep-1"><span class="wstep-num">1</span><span class="wstep-label">Upload Files</span></div>
+              <div class="wiz-connector"></div>
+              <div class="wiz-step" id="wstep-2"><span class="wstep-num">2</span><span class="wstep-label">Metadata Sheet</span></div>
+              <div class="wiz-connector"></div>
+              <div class="wiz-step" id="wstep-3"><span class="wstep-num">3</span><span class="wstep-label">Map Columns</span></div>
+              <div class="wiz-connector"></div>
+              <div class="wiz-step" id="wstep-4"><span class="wstep-num">4</span><span class="wstep-label">Validate</span></div>
+              <div class="wiz-connector"></div>
+              <div class="wiz-step" id="wstep-5"><span class="wstep-num">5</span><span class="wstep-label">Start Processing</span></div>
+            </div>
+
+            <!-- Step 1 -->
+            <div class="wizard-pane active" id="wpane-1">
+              <div class="card">
+                <div class="card-header"><span class="card-title">Step 1 — Upload Video Files</span></div>
+                <div class="upload-zone" id="upload-zone" ondrop="handleDrop(event)" ondragover="event.preventDefault()">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+                  <p>Drag &amp; drop MP4 files here</p>
+                  <span>Supports MP4, MKV, MOV, AVI — Max 10GB per file</span>
+                  <button class="btn btn-outline btn-sm" onclick="document.getElementById('file-input').click()">Browse Files</button>
+                  <input type="file" id="file-input" multiple accept="video/*" style="display:none" onchange="handleFileSelect(event)"/>
+                </div>
+                <div id="file-list" style="margin-top:12px;display:flex;flex-direction:column;gap:6px"></div>
+                <div style="padding:12px 0 0;display:flex;gap:8px;justify-content:flex-end">
+                  <button class="btn btn-primary" onclick="wizardNext(1)">Next: Upload Metadata</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="wizard-pane" id="wpane-2">
+              <div class="card">
+                <div class="card-header"><span class="card-title">Step 2 — Upload Metadata Sheet</span></div>
+                <p style="padding:0 0 12px;font-size:12.5px;color:var(--text-muted)">Upload an Excel or CSV file that maps each video filename to metadata fields.</p>
+                <div class="upload-zone" onclick="document.getElementById('meta-input').click()">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
+                  <p>Click to upload metadata CSV or Excel</p>
+                  <input type="file" id="meta-input" accept=".csv,.xlsx,.xls" style="display:none" onchange="handleMetaUpload(event)"/>
+                </div>
+                <div id="meta-preview" style="margin-top:12px"></div>
+                <div class="wizard-nav">
+                  <button class="btn btn-outline" onclick="wizardBack(2)">Back</button>
+                  <button class="btn btn-primary" onclick="wizardNext(2)">Next: Map Columns</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="wizard-pane" id="wpane-3">
+              <div class="card">
+                <div class="card-header"><span class="card-title">Step 3 — Map Metadata Columns</span></div>
+                <p style="padding:0 0 12px;font-size:12.5px;color:var(--text-muted)">Match your spreadsheet columns to the required system fields.</p>
+                <div class="col-map-grid" id="col-map-grid">
+                  <div class="col-map-row"><span class="col-map-field">Filename</span><select><option>filename</option><option>file</option><option>video_file</option></select></div>
+                  <div class="col-map-row"><span class="col-map-field">Title</span><select><option>title</option><option>video_title</option><option>name</option></select></div>
+                  <div class="col-map-row"><span class="col-map-field">Speaker</span><select><option>speaker</option><option>presenter</option><option>panelist</option></select></div>
+                  <div class="col-map-row"><span class="col-map-field">Year / Edition</span><select><option>year</option><option>edition</option><option>event_year</option></select></div>
+                  <div class="col-map-row"><span class="col-map-field">Event Type</span><select><option>type</option><option>event_type</option><option>session_type</option></select></div>
+                  <div class="col-map-row"><span class="col-map-field">Country</span><select><option>country</option><option>location</option><option>origin</option></select></div>
+                  <div class="col-map-row"><span class="col-map-field">Language</span><select><option>language</option><option>lang</option><option>tongue</option></select></div>
+                  <div class="col-map-row"><span class="col-map-field">Theme (T1–T7)</span><select><option>theme</option><option>primary_theme</option><option>topic</option></select></div>
+                  <div class="col-map-row"><span class="col-map-field">Primary Chapter</span><select><option>chapter</option><option>primary_chapter</option><option>category</option></select></div>
+                  <div class="col-map-row"><span class="col-map-field">Secondary Chapters</span><select><option>secondary_chapters</option><option>other_chapters</option><option>tags</option></select></div>
+                </div>
+                <div class="wizard-nav">
+                  <button class="btn btn-outline" onclick="wizardBack(3)">Back</button>
+                  <button class="btn btn-primary" onclick="wizardNext(3)">Next: Validate</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="wizard-pane" id="wpane-4">
+              <div class="card">
+                <div class="card-header"><span class="card-title">Step 4 — Validation Results</span></div>
+                <div id="validation-results">
+                  <div class="validation-row success"><span class="v-icon ok">&#10003;</span><span>23 files matched to metadata rows</span></div>
+                  <div class="validation-row warn"><span class="v-icon warn">!</span><span>2 files missing language field — will default to English</span></div>
+                  <div class="validation-row warn"><span class="v-icon warn">!</span><span>1 possible duplicate detected: AI4IA-2022-SAT-KE-004.mp4 (similar to V008)</span></div>
+                  <div class="validation-row error"><span class="v-icon err">&#10007;</span><span>1 file has no matching metadata row: AI4IA-2023-MAIN-XX-099.mp4</span></div>
+                </div>
+                <div style="margin-top:12px;padding:10px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--border)">
+                  <strong style="font-size:12px">Summary:</strong>
+                  <span style="font-size:12px;color:var(--text-muted)"> 23 valid · 2 warnings · 1 duplicate · 1 error. Resolve errors before proceeding.</span>
+                </div>
+                <div class="wizard-nav">
+                  <button class="btn btn-outline" onclick="wizardBack(4)">Back</button>
+                  <button class="btn btn-primary" onclick="wizardNext(4)">Next: Start Processing</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="wizard-pane" id="wpane-5">
+              <div class="card">
+                <div class="card-header"><span class="card-title">Step 5 — Confirm &amp; Start Processing</span></div>
+                <div class="import-summary">
+                  <div class="is-row"><span>Files to import</span><strong>23 videos</strong></div>
+                  <div class="is-row"><span>Total size</span><strong>18.4 GB</strong></div>
+                  <div class="is-row"><span>AI pipeline</span><strong>Transcription + Segmentation + Tagging</strong></div>
+                  <div class="is-row"><span>Estimated time</span><strong>4–6 hours</strong></div>
+                  <div class="is-row"><span>Notify on completion</span><strong>emma@ai4ia.org</strong></div>
+                </div>
+                <div class="form-group" style="margin-top:12px"><label>Additional Notes for Processing Team</label><textarea rows="2" placeholder="e.g. Priority videos: #1, #5, #12 — please process first"></textarea></div>
+                <div class="wizard-nav">
+                  <button class="btn btn-outline" onclick="wizardBack(5)">Back</button>
+                  <button class="btn btn-success" onclick="confirmImport()">Confirm &amp; Start Processing</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 4. SPEAKER DIRECTORY ===== -->
+      <div class="panel" id="panel-speaker-directory">
+        <div class="panel-inner">
+          <div class="panel-toolbar">
+            <div class="toolbar-left">
+              <input type="text" placeholder="Search speakers..." id="speaker-search" oninput="filterSpeakers(this.value)" style="width:220px"/>
+              <select onchange="filterSpeakersByRegion(this.value)"><option value="">All Regions</option><option>East Africa</option><option>West Africa</option><option>MENA</option><option>Europe</option><option>South Asia</option><option>East Asia</option><option>Latin America</option><option>North America</option></select>
+              <select onchange="filterSpeakersByConsent(this.value)"><option value="">All Consent</option><option>Cleared</option><option>Pending</option><option>Denied</option></select>
+            </div>
+            <div class="toolbar-right"><button class="btn btn-sm btn-primary" onclick="navigateTo('consent')">Manage Consent</button></div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Speaker</th><th>Organisation</th><th>Region</th><th>Country</th><th>Videos</th><th>Editions</th><th>Themes</th><th>Consent</th><th>Expiry</th><th>Actions</th></tr></thead>
+              <tbody id="speakers-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 5. SATELLITE EVENTS ===== -->
+      <div class="panel" id="panel-satellite-events">
+        <div class="panel-inner">
+          <div class="panel-toolbar">
+            <div class="toolbar-left">
+              <select id="sat-region" onchange="filterSatellites()"><option value="">All Regions</option><option>East Africa</option><option>West Africa</option><option>MENA</option><option>Europe</option><option>South Asia</option><option>East Asia</option><option>Latin America</option></select>
+              <select id="sat-year" onchange="filterSatellites()"><option value="">All Years</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option></select>
+              <select id="sat-theme" onchange="filterSatellites()"><option value="">All Themes</option><option value="T1">T1</option><option value="T2">T2</option><option value="T3">T3</option><option value="T4">T4</option><option value="T5">T5</option><option value="T6">T6</option><option value="T7">T7</option></select>
+            </div>
+          </div>
+          <div class="satellite-grid" id="satellite-grid"></div>
+        </div>
+      </div>
+
+      <!-- ===== 6. PROCESSING PIPELINE ===== -->
+      <div class="panel" id="panel-processing">
+        <div class="panel-inner">
+          <div class="card">
+            <div class="card-header"><span class="card-title">AI Processing Pipeline — 12 Stages</span></div>
+            <div class="pipeline-stages" id="pipeline-stages"></div>
+          </div>
+          <div class="card mt-4">
+            <div class="card-header">
+              <span class="card-title">Active Jobs</span>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-sm btn-outline" onclick="refreshJobs()">Refresh</button>
+                <button class="btn btn-sm btn-primary" onclick="triggerBatchProcess()">Run Batch</button>
+              </div>
+            </div>
+            <div class="job-list" id="job-list"></div>
+          </div>
+          <div class="card mt-4">
+            <div class="card-header"><span class="card-title">Failed Jobs (8)</span><button class="btn btn-sm btn-outline" onclick="retryAll()">Retry All</button></div>
+            <div id="failed-jobs"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 7. AI CLUSTERING ===== -->
+      <div class="panel" id="panel-ai-clustering">
+        <div class="panel-inner">
+          <div class="dash-grid">
+            <div class="card">
+              <div class="card-header"><span class="card-title">Theme Emergence Clusters</span><button class="btn btn-sm btn-outline" onclick="rerunClustering()">Re-run Clustering</button></div>
+              <div class="cluster-chart" id="cluster-chart"></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-title">Keyword Co-occurrence</span></div>
+              <div id="keyword-cooccurrence"></div>
+            </div>
+          </div>
+          <div class="card mt-4">
+            <div class="card-header"><span class="card-title">AI Prompt / Instruction Manager</span><button class="btn btn-sm btn-primary" onclick="savePrompts()">Save &amp; Rerun</button></div>
+            <div id="prompt-manager"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 8. TRANSCRIPT VIEWER + CLIP CREATOR ===== -->
+      <div class="panel" id="panel-transcript">
+        <div class="panel-inner transcript-layout">
+          <div class="transcript-left">
+            <div class="video-mock">
+              <div class="video-placeholder" onclick="togglePlay()">
+                <div class="play-btn-big" id="play-btn-big">
+                  <svg id="play-icon" width="26" height="26" viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </div>
+                <div class="video-meta-overlay">
+                  <span class="v-badge t1">T1</span>
+                  <span>AI4IA-2023-MAIN-012 · 47:32</span>
+                </div>
+              </div>
+              <div class="video-controls">
+                <div class="progress-bar-wrap" onclick="seekVideo(event)">
+                  <div class="progress-bar-track"><div class="progress-bar-fill" id="vid-progress" style="width:32%"></div></div>
+                </div>
+                <div class="vc-row">
+                  <div class="vc-left">
+                    <button onclick="skipBack()">-15s</button>
+                    <button onclick="togglePlay()" id="play-pause-btn">Play</button>
+                    <button onclick="skipForward()">+15s</button>
+                    <span id="vid-time" style="font-family:monospace;font-size:11px;color:var(--text-muted)">15:14 / 47:32</span>
+                  </div>
+                  <div class="vc-right">
+                    <select onchange="changeSpeed(this.value)" style="width:auto"><option>0.75x</option><option selected>1x</option><option>1.25x</option><option>1.5x</option><option>2x</option></select>
+                    <button class="btn btn-xs btn-outline" onclick="toggleCaptions()">CC</button>
+                    <button class="btn btn-xs btn-outline" onclick="downloadSRT()">SRT</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Timestamp Selection Info -->
+            <div class="ts-selection-bar" id="ts-selection-bar">
+              <span>Timestamp selection mode: Click a block to set <strong>Start</strong>, click another to set <strong>End</strong></span>
+              <button class="btn btn-xs btn-outline" onclick="clearSelection()">Clear</button>
+            </div>
+
+            <div class="card mt-3">
+              <div class="card-header"><span class="card-title">Create Clip</span><button class="btn btn-sm btn-primary" onclick="createClip()">Save Clip</button></div>
+              <div class="clip-creator-form">
+                <div class="form-row-2">
+                  <div class="form-group"><label>Clip Title</label><input type="text" id="clip-title" value="AI Governance Frameworks in Practice"/></div>
+                  <div class="form-group"><label>Speaker</label><input type="text" id="clip-speaker" value="Dr. Amira Hassan"/></div>
+                </div>
+                <div class="form-row-3">
+                  <div class="form-group"><label>Start Time <span class="ts-hint">(click transcript)</span></label><input type="text" id="clip-start" value="14:22" readonly/></div>
+                  <div class="form-group"><label>End Time <span class="ts-hint">(click transcript)</span></label><input type="text" id="clip-end" value="19:45" readonly/></div>
+                  <div class="form-group"><label>Duration</label><input type="text" id="clip-duration" value="5:23" readonly style="background:var(--bg)"/></div>
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group"><label>Theme</label><select id="clip-theme"><option selected>T1 — Ethics &amp; Governance</option><option>T2</option><option>T3</option><option>T4</option><option>T5</option><option>T6</option><option>T7</option></select></div>
+                  <div class="form-group"><label>Primary Chapter</label><select id="clip-chapter"><option>AI Governance Models &amp; Oversight</option><option>Foundations of AI Ethics</option><option>Policy &amp; Regulation</option><option>International AI Governance</option></select></div>
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group"><label>Secondary Chapter</label><input type="text" id="clip-sec-chapter" placeholder="Optional secondary chapter..."/></div>
+                  <div class="form-group"><label>Clip Type</label>
+                    <select id="clip-type"><option>Context</option><option>Expert Insight</option><option>Regional Satellite</option><option>Historical</option><option>AI Synthesis</option><option>Future-Facing</option><option>Contrast/Debate</option></select>
+                  </div>
+                </div>
+                <div class="form-row-3">
+                  <div class="form-group"><label>Relay Role</label><select><option>Opening</option><option>Bridge</option><option>Core</option><option>Closing</option></select></div>
+                  <div class="form-group"><label>Subtitle Required</label><select><option>Yes</option><option>No</option></select></div>
+                  <div class="form-group"><label>Publish Eligible</label><select id="clip-eligible"><option>Yes</option><option>No — pending consent</option><option>No — quality issue</option></select></div>
+                </div>
+                <div class="form-group"><label>Editorial Note</label><textarea rows="2" placeholder="Add context, curation rationale, or attribution note...">Strong policy framing — relevant for T1 relay opening.</textarea></div>
+                <div class="form-group"><label>Accessibility Note</label><textarea rows="1" placeholder="Any accessibility considerations, e.g. requires audio description..."></textarea></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="transcript-right">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Transcript</span>
+                <div style="display:flex;gap:5px">
+                  <button class="btn btn-xs btn-outline" onclick="editTranscript()">Edit</button>
+                  <button class="btn btn-xs btn-outline" onclick="downloadTranscript()">SRT/PDF</button>
+                </div>
+              </div>
+              <div style="padding:8px 12px;background:var(--bg);font-size:11px;color:var(--text-muted);border-bottom:1px solid var(--border)">
+                Click a block to set <strong>start time</strong>. Click another to set <strong>end time</strong>.
+              </div>
+              <div class="transcript-body" id="transcript-body">
+                <div class="ts-block" data-ts="00:00" onclick="selectTs(this,'00:00')"><span class="ts-time">00:00</span><p>Welcome to the AI4IA 2023 main session on AI governance frameworks. Today we explore how regulatory approaches across regions are converging or diverging on key principles.</p></div>
+                <div class="ts-block" data-ts="01:42" onclick="selectTs(this,'01:42')"><span class="ts-time">01:42</span><p>The European AI Act represents the most comprehensive binding framework to date. It takes a risk-based approach, categorising AI systems into prohibited, high-risk, and general-purpose categories.</p></div>
+                <div class="ts-block" data-ts="04:18" onclick="selectTs(this,'04:18')"><span class="ts-time">04:18</span><p>In contrast, the African Union approach remains largely voluntary at the continental level, though Kenya and Rwanda have begun developing national frameworks with strong civil society participation.</p></div>
+                <div class="ts-block ts-selected-start" data-ts="14:22" onclick="selectTs(this,'14:22')"><span class="ts-time">14:22</span><p>What we see emerging is a pattern of governance by values — where countries embed accountability, transparency, and human oversight directly into AI laws rather than just technical standards.</p></div>
+                <div class="ts-block" data-ts="18:55" onclick="selectTs(this,'18:55')"><span class="ts-time">18:55</span><p>The challenge for smaller nations is capacity. Without dedicated AI regulatory bodies, enforcement remains aspirational. International frameworks like those from UNESCO become critical here.</p></div>
+                <div class="ts-block ts-selected-end" data-ts="19:45" onclick="selectTs(this,'19:45')"><span class="ts-time">19:45</span><p>Civil society in AI governance: NGOs have been more effective than state bodies in surfacing harms and pushing accountability. Their inclusion in regulatory design is not optional.</p></div>
+                <div class="ts-block" data-ts="22:10" onclick="selectTs(this,'22:10')"><span class="ts-time">22:10</span><p>Looking ahead, convergence of AI governance with data protection regimes, cybersecurity law, and human rights frameworks will shape the next decade of regulatory architecture.</p></div>
+                <div class="ts-block" data-ts="28:44" onclick="selectTs(this,'28:44')"><span class="ts-time">28:44</span><p>The question is not whether to regulate AI, but how to regulate it effectively across diverse governance contexts — and who gets to be at that table.</p></div>
+              </div>
+            </div>
+
+            <div class="card mt-3">
+              <div class="card-header"><span class="card-title">AI Suggestions</span><span class="confidence-overall">Overall: 84%</span></div>
+              <div class="ai-suggestions">
+                <div class="ai-confidence-row">
+                  <div class="ai-conf-item">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span class="ai-label">Theme Confidence</span><strong style="color:var(--success)">87%</strong></div>
+                    <div class="conf-bar"><div class="conf-fill" style="width:87%;background:var(--success)"></div></div>
+                    <p class="conf-reason">Keywords: governance, regulation, oversight, UNESCO, EU AI Act, civil society</p>
+                  </div>
+                  <div class="ai-conf-item">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span class="ai-label">Chapter Confidence</span><strong style="color:var(--warning)">76%</strong></div>
+                    <div class="conf-bar"><div class="conf-fill" style="width:76%;background:var(--warning)"></div></div>
+                    <p class="conf-reason">Evidence: governance models discussed, policy frameworks cited, no strong legal rights framing</p>
+                  </div>
+                </div>
+                <div class="ai-tag-row"><span class="ai-label">Suggested Themes:</span><span class="badge t1">T1</span><span class="badge t7">T7</span></div>
+                <div class="ai-tag-row"><span class="ai-label">Suggested Chapters:</span><span class="badge neutral">AI Governance Models</span><span class="badge neutral">Policy &amp; Regulation</span></div>
+                <div class="ai-summary-box"><strong>Summary</strong><p>Comparative AI governance across EU, African Union, and developing nations. Highlights risk-based regulatory models, capacity gaps, and civil society role. Recommends international framework alignment.</p></div>
+                <div class="ai-keywords" id="ai-keywords"><span class="kw">AI Governance</span><span class="kw">EU AI Act</span><span class="kw">African Union</span><span class="kw">UNESCO</span><span class="kw">Civil Society</span><span class="kw">Regulation</span><span class="kw">Accountability</span></div>
+              </div>
+            </div>
+
+            <div class="card mt-3">
+              <div class="card-header"><span class="card-title">Approval Actions</span></div>
+              <div class="approval-actions">
+                <button class="btn btn-success btn-full mb-2" onclick="approveVideo()">Approve Clip</button>
+                <button class="btn btn-outline btn-full mb-2" onclick="requestChanges()">Request Changes</button>
+                <button class="btn btn-danger btn-full" onclick="rejectVideo()">Reject</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 9. REVIEW QUEUE ===== -->
+      <div class="panel" id="panel-review-queue">
+        <div class="panel-inner">
+          <div class="tab-bar">
+            <button class="tab-btn active" onclick="switchReviewTab('clips',this)">Pending Clips (84)</button>
+            <button class="tab-btn" onclick="switchReviewTab('storylines',this)">Storylines (6)</button>
+            <button class="tab-btn" onclick="switchReviewTab('consent-issues',this)">Consent Issues (47)</button>
+            <button class="tab-btn" onclick="switchReviewTab('approved',this)">Approved (196)</button>
+            <button class="tab-btn" onclick="switchReviewTab('rejected',this)">Rejected (12)</button>
+          </div>
+          <div class="review-tab-content active" id="review-tab-clips"><div class="review-card-grid" id="review-clips-grid"></div></div>
+          <div class="review-tab-content" id="review-tab-storylines"><div class="review-card-grid" id="review-storylines-grid"></div></div>
+          <div class="review-tab-content" id="review-tab-consent-issues"><div class="table-wrap"><table class="data-table"><thead><tr><th>Speaker</th><th>Video</th><th>Edition</th><th>Status</th><th>Rights</th><th>Action</th></tr></thead><tbody id="consent-table-body"></tbody></table></div></div>
+          <div class="review-tab-content" id="review-tab-approved"><div class="approved-grid" id="approved-grid"></div></div>
+          <div class="review-tab-content" id="review-tab-rejected"><p class="empty-state">12 rejected items archived. <a href="#" onclick="navigateTo('library')">View in Library</a></p></div>
+        </div>
+      </div>
+
+      <!-- ===== 10. REVIEW HISTORY ===== -->
+      <div class="panel" id="panel-review-history">
+        <div class="panel-inner">
+          <div class="panel-toolbar">
+            <div class="toolbar-left">
+              <select><option>All Decisions</option><option>Approved</option><option>Rejected</option><option>Changes Requested</option></select>
+              <select><option>All Reviewers</option><option>Dr. Amira Hassan</option><option>Jean-Pierre Dubois</option><option>Sofia Kaur</option></select>
+              <input type="date" style="width:140px"/>
+              <input type="date" style="width:140px"/>
+            </div>
+            <div class="toolbar-right"><button class="btn btn-sm btn-outline" onclick="exportHistory()">Export Audit Log</button></div>
+          </div>
+          <div class="card">
+            <div class="review-history-timeline" id="review-history-timeline"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 11. CONSENT REGISTER ===== -->
+      <div class="panel" id="panel-consent">
+        <div class="panel-inner">
+          <div class="kpi-grid kpi-4">
+            <div class="kpi-card success"><span class="kpi-num">284</span><span class="kpi-label">Consent Cleared</span><span class="kpi-sub">Full archive rights</span></div>
+            <div class="kpi-card warn"><span class="kpi-num">47</span><span class="kpi-label">Consent Pending</span><span class="kpi-sub">Awaiting response</span></div>
+            <div class="kpi-card danger"><span class="kpi-num">18</span><span class="kpi-label">Consent Denied</span><span class="kpi-sub">Publication blocked</span></div>
+            <div class="kpi-card"><span class="kpi-num">12</span><span class="kpi-label">Unreachable</span><span class="kpi-sub">No response after 3 reminders</span></div>
+          </div>
+
+          <div class="tab-bar" style="margin-bottom:16px">
+            <button class="tab-btn active" onclick="switchConsentTab('register',this)">Speaker Register</button>
+            <button class="tab-btn" onclick="switchConsentTab('requests',this)">Consent Requests (47)</button>
+            <button class="tab-btn" onclick="switchConsentTab('blocked',this)">Blocked Clips (18)</button>
+          </div>
+
+          <div class="consent-tab active" id="consent-tab-register">
+            <div class="card">
+              <div class="card-header"><span class="card-title">Speaker Consent Register</span><div style="display:flex;gap:8px"><button class="btn btn-sm btn-outline" onclick="sendBulkReminders()">Send Bulk Reminders</button><button class="btn btn-sm btn-primary" onclick="uploadConsentDoc()">Upload Consent</button></div></div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Speaker</th><th>Organisation</th><th>Region</th><th>Videos</th><th>Rights Scope</th><th>Allowed Use</th><th>Status</th><th>Request Sent</th><th>Last Reminder</th><th>Expiry</th><th>Expiry Alert</th><th>Blocked Clips</th><th>Actions</th></tr></thead>
+                  <tbody id="consent-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="consent-tab" id="consent-tab-requests">
+            <div class="card">
+              <div class="card-header"><span class="card-title">Pending Consent Requests</span></div>
+              <div id="consent-requests-list"></div>
+            </div>
+          </div>
+
+          <div class="consent-tab" id="consent-tab-blocked">
+            <div class="card">
+              <div class="card-header"><span class="card-title">Clips Blocked by Consent</span></div>
+              <div id="blocked-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 12. BLOCKED CLIPS ===== -->
+      <div class="panel" id="panel-blocked-clips">
+        <div class="panel-inner">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Publication-Blocked Clips</span><span style="font-size:12px;color:var(--danger)">47 clips cannot be published</span></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Title</th><th>Speaker</th><th>Theme</th><th>Reason</th><th>Consent Status</th><th>Actions</th></tr></thead>
+                <tbody id="blocked-clips-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 13. THEMES & CHAPTERS ===== -->
+      <div class="panel" id="panel-themes">
+        <div class="panel-inner">
+          <div class="themes-grid" id="themes-grid"></div>
+        </div>
+      </div>
+
+      <!-- ===== 14. CHAPTER DETAIL ===== -->
+      <div class="panel" id="panel-chapter-detail">
+        <div class="panel-inner">
+          <button class="btn btn-outline btn-sm" onclick="navigateTo('themes')" style="margin-bottom:16px">Back to Themes</button>
+          <div id="chapter-detail-content"></div>
+        </div>
+      </div>
+
+      <!-- ===== 15. RELAY BUILDER ===== -->
+      <div class="panel" id="panel-relay-builder">
+        <div class="panel-inner">
+          <div class="relay-toolbar">
+            <div class="toolbar-left">
+              <select id="relay-theme-select" onchange="loadRelayTheme()">
+                <option value="">Select Theme</option>
+                <option value="T1" selected>T1 — AI Ethics, Governance &amp; Policy</option>
+                <option value="T2">T2 — AI &amp; Information Access</option>
+                <option value="T3">T3 — Equity, Inclusion &amp; Social Justice</option>
+                <option value="T4">T4 — Health, Science &amp; Environment</option>
+                <option value="T5">T5 — Disinformation, Deepfakes &amp; Safety</option>
+                <option value="T6">T6 — Education &amp; Creative Industries</option>
+                <option value="T7">T7 — Law &amp; Human Rights</option>
+              </select>
+              <input type="text" placeholder="Storyline title..." value="Ethics &amp; Governance: A Global Journey" style="width:250px"/>
+            </div>
+            <div class="toolbar-right">
+              <button class="btn btn-sm btn-outline" onclick="previewRelay()">Preview</button>
+              <button class="btn btn-sm btn-outline" onclick="saveRelayDraft()">Save Draft</button>
+              <button class="btn btn-sm btn-primary" onclick="submitForApproval()">Submit for Approval</button>
+            </div>
+          </div>
+          <div class="relay-full-workspace">
+            <div class="clip-pool">
+              <div class="clip-pool-header">
+                <span class="card-title">Approved Clips</span>
+                <input type="text" placeholder="Search..." oninput="filterClipPool(this.value)" style="margin-top:8px"/>
+              </div>
+              <div class="clip-pool-list" id="clip-pool-list"></div>
+            </div>
+            <div class="relay-sequence">
+              <div class="relay-sequence-header">
+                <span class="card-title">Relay Sequence</span>
+                <span class="relay-stats" id="relay-stats-label">7 clips · 42 min</span>
+              </div>
+              <div class="relay-list" id="relay-list"></div>
+              <div class="relay-add-row">
+                <button class="btn btn-sm btn-outline" onclick="addSynthesis()">+ AI Synthesis Card</button>
+                <button class="btn btn-sm btn-outline" onclick="addNarration()">+ Transition Narration</button>
+              </div>
+            </div>
+            <div class="relay-health-panel">
+              <div class="rhp-header">Relay Health</div>
+              <div id="relay-health-metrics"></div>
+              <div class="rhp-flow-label">Narrative Flow</div>
+              <div class="rhp-flow" id="relay-narrative-flow"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 16. PROGRAMME BUILDER ===== -->
+      <div class="panel" id="panel-programme">
+        <div class="panel-inner">
+          <!-- Publish Readiness Checklist -->
+          <div class="publish-readiness-card" id="publish-readiness">
+            <div class="prc-header">
+              <span class="card-title">Publish Readiness</span>
+              <button class="btn btn-sm btn-primary" id="publish-btn" onclick="publishProgramme()" disabled>Publish Programme</button>
+            </div>
+            <div class="prc-checks" id="prc-checks"></div>
+          </div>
+
+          <div class="card mt-4">
+            <div class="card-header">
+              <span class="card-title">AI4IA 2026 Programme Builder</span>
+              <button class="btn btn-sm btn-outline" onclick="previewProgramme()">Preview</button>
+            </div>
+            <div class="programme-builder" id="programme-builder"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 17. PUBLIC HOME ===== -->
+      <div class="panel" id="panel-public">
+        <div class="panel-inner" style="padding:0">
+          <div class="public-hero">
+            <div class="public-hero-inner">
+              <span class="pub-badge">AI4IA 2026 — Now Live</span>
+              <h1>Celebrating 7 Years of AI for Information Access</h1>
+              <p>420+ curated insights from AI4IA editions 1–6. Explore the global conversation on AI, media, governance, equity, and human rights.</p>
+              <div class="pub-actions">
+                <button class="btn btn-primary btn-lg" onclick="watchOpening()">Watch Opening Film</button>
+                <button class="btn btn-outline-white btn-lg" onclick="explorePublicThemes()">Explore Themes</button>
+              </div>
+              <div class="pub-stats">
+                <span>420 Videos</span><span>45+ Countries</span><span>200+ Speakers</span><span>25 Chapters</span>
+              </div>
+            </div>
+          </div>
+          <div class="public-section">
+            <h2>Explore by Theme</h2>
+            <div class="public-theme-grid" id="public-theme-grid"></div>
+          </div>
+          <div class="public-section">
+            <h2>Browse by Region</h2>
+            <div class="pub-region-grid" id="pub-region-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 18. PUBLIC THEME PAGE ===== -->
+      <div class="panel" id="panel-public-theme">
+        <div class="panel-inner">
+          <button class="btn btn-outline btn-sm" onclick="navigateTo('public')" style="margin-bottom:16px">Back to Archive</button>
+          <div id="public-theme-content"></div>
+        </div>
+      </div>
+
+      <!-- ===== 19. PUBLIC VIDEO DETAIL ===== -->
+      <div class="panel" id="panel-public-video">
+        <div class="panel-inner">
+          <button class="btn btn-outline btn-sm" onclick="history.go(-1);navigateTo('public-theme')" style="margin-bottom:16px">Back</button>
+          <div class="pub-video-layout">
+            <div class="pub-video-main">
+              <div class="pub-video-player">
+                <div class="video-placeholder" onclick="togglePublicPlay()" style="height:320px;border-radius:var(--radius)">
+                  <div class="play-btn-big"><svg width="26" height="26" viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+                  <div class="video-meta-overlay" id="pub-video-badge"></div>
+                </div>
+                <div class="video-controls" style="background:var(--bg-card);border:1px solid var(--border);border-top:none;border-radius:0 0 var(--radius) var(--radius)">
+                  <div class="progress-bar-wrap"><div class="progress-bar-track"><div class="progress-bar-fill" style="width:0%"></div></div></div>
+                  <div class="vc-row">
+                    <div class="vc-left"><button>-15s</button><button>Play</button><button>+15s</button><span style="font-family:monospace;font-size:11px;color:var(--text-muted)">0:00 / --:--</span></div>
+                    <div class="vc-right"><button class="btn btn-xs btn-outline" onclick="toggleCaptions()">CC</button><button class="btn btn-xs btn-outline" onclick="increaseFontSize()">A+</button></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card mt-3">
+                <div class="card-header"><span class="card-title" id="pub-video-title">Video Title</span></div>
+                <div id="pub-video-meta-list" style="padding:0 16px 12px"></div>
+                <div id="pub-video-summary" style="padding:0 16px 12px;font-size:12.5px;color:var(--text-muted);line-height:1.6"></div>
+                <div style="padding:0 16px 14px;display:flex;gap:8px">
+                  <button class="btn btn-sm btn-primary" onclick="shareVideo()">Share</button>
+                  <button class="btn btn-sm btn-outline" onclick="downloadTranscript()">Download Transcript</button>
+                  <button class="btn btn-sm btn-outline" onclick="downloadSRT()">Download SRT</button>
+                </div>
+              </div>
+
+              <div class="card mt-3">
+                <div class="card-header"><span class="card-title">Full Transcript</span><button class="btn-link" onclick="toggleTranscript()">Show/Hide</button></div>
+                <div class="pub-transcript" id="pub-transcript"></div>
+              </div>
+            </div>
+
+            <div class="pub-video-sidebar">
+              <div class="card">
+                <div class="card-header"><span class="card-title">Video Details</span></div>
+                <div id="pub-video-details"></div>
+              </div>
+              <div class="card mt-3">
+                <div class="card-header"><span class="card-title">Related Clips</span></div>
+                <div id="pub-related-clips"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 20. REPORTS & ANALYTICS ===== -->
+      <div class="panel" id="panel-analytics">
+        <div class="panel-inner">
+          <div class="tab-bar">
+            <button class="tab-btn active" onclick="switchAnalyticsTab('production',this)">Production Analytics</button>
+            <button class="tab-btn" onclick="switchAnalyticsTab('public',this)">Public Engagement</button>
+            <button class="tab-btn" onclick="switchAnalyticsTab('reports',this)">Report Generator</button>
+          </div>
+
+          <div class="analytics-tab active" id="analytics-tab-production">
+            <div class="kpi-grid kpi-4 mt-4">
+              <div class="kpi-card"><span class="kpi-num">75%</span><span class="kpi-label">Processing Throughput</span><span class="kpi-sub">317/420 complete</span></div>
+              <div class="kpi-card warn"><span class="kpi-num">6.2d</span><span class="kpi-label">Avg Review SLA</span><span class="kpi-sub">Target: 3 days</span></div>
+              <div class="kpi-card danger"><span class="kpi-num">11.2%</span><span class="kpi-label">Consent Risk Rate</span><span class="kpi-sub">47 of 420 blocked</span></div>
+              <div class="kpi-card success"><span class="kpi-num">72%</span><span class="kpi-label">Chapter Completion</span><span class="kpi-sub">18 of 25 chapters</span></div>
+            </div>
+            <div class="dash-grid mt-4">
+              <div class="card"><div class="card-header"><span class="card-title">Theme Completion Rate</span></div><div class="bar-chart" id="prod-bar-chart"></div></div>
+              <div class="card"><div class="card-header"><span class="card-title">Processing Status Breakdown</span></div><div id="proc-breakdown"></div></div>
+            </div>
+          </div>
+
+          <div class="analytics-tab" id="analytics-tab-public">
+            <div class="kpi-grid kpi-4 mt-4">
+              <div class="kpi-card"><span class="kpi-num">12,847</span><span class="kpi-label">Archive Views</span></div>
+              <div class="kpi-card success"><span class="kpi-num">4,231</span><span class="kpi-label">Video Plays</span></div>
+              <div class="kpi-card"><span class="kpi-num">892</span><span class="kpi-label">Transcript Downloads</span></div>
+              <div class="kpi-card"><span class="kpi-num">2,108</span><span class="kpi-label">Shares</span></div>
+            </div>
+            <div class="dash-grid mt-4">
+              <div class="card"><div class="card-header"><span class="card-title">Views by Theme</span></div><div class="bar-chart" id="pub-bar-chart"></div></div>
+              <div class="card"><div class="card-header"><span class="card-title">Top Clips</span></div><div id="top-clips-list"></div></div>
+            </div>
+          </div>
+
+          <div class="analytics-tab" id="analytics-tab-reports">
+            <div class="card mt-4">
+              <div class="card-header"><span class="card-title">Bi-Weekly Report Generator</span><div style="display:flex;gap:8px"><button class="btn btn-sm btn-outline" onclick="previewReport()">Preview</button><button class="btn btn-sm btn-primary" onclick="generateReport()">Generate &amp; Export</button></div></div>
+              <div class="report-form">
+                <div class="form-row-2">
+                  <div class="form-group"><label>Report Period From</label><input type="date" value="2026-06-01"/></div>
+                  <div class="form-group"><label>Report Period To</label><input type="date" value="2026-06-07"/></div>
+                </div>
+                <div class="form-group"><label>Progress Summary</label><textarea rows="3" placeholder="Overview of work done in this period...">Completed 24 clip approvals, submitted 3 new relay storylines for WGIA review. T5 relay now fully approved.</textarea></div>
+                <div class="form-group"><label>Completed Videos</label><textarea rows="2" placeholder="List completed video IDs or titles...">V001, V005, V006, V009, V010, V014, V015, V017, V018 — 9 additional clips approved this period.</textarea></div>
+                <div class="form-group"><label>Pending Review Items</label><textarea rows="2" placeholder="What is still in review...">84 clips awaiting editorial review. 6 relay storylines pending WGIA sign-off.</textarea></div>
+                <div class="form-group"><label>Consent Risks</label><textarea rows="2" placeholder="Consent blockers and mitigation...">47 speakers pending consent. 3 additional speakers unreachable after 3 follow-ups — considering anonymisation.</textarea></div>
+                <div class="form-group"><label>Failed Processing Jobs</label><textarea rows="2" placeholder="Technical blockers...">8 failed jobs: 3 audio quality, 2 codec issues, 1 language detection failure, 2 queued for re-upload.</textarea></div>
+                <div class="form-group"><label>Next 2-Week Plan</label><textarea rows="3" placeholder="Planned work...">Focus on T3 and T4 relay builds. Consent drive for 20 pending speakers. AI transcription batch 3 (17 remaining files).</textarea></div>
+                <div class="form-group"><label>Blockers &amp; Decisions Needed</label><textarea rows="2" placeholder="Items requiring WGIA or sponsor decisions...">Decision needed: anonymise 3 unreachable speaker clips or exclude from public archive entirely?</textarea></div>
+              </div>
+              <div class="card mt-3"><div class="card-header"><span class="card-title">Previous Reports</span></div><div class="report-list" id="report-list"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 21. USER MANAGEMENT ===== -->
+      <div class="panel" id="panel-users">
+        <div class="panel-inner">
+          <div class="tab-bar">
+            <button class="tab-btn active" onclick="switchUserTab('users',this)">Users</button>
+            <button class="tab-btn" onclick="switchUserTab('permissions',this)">Permission Matrix</button>
+          </div>
+          <div class="user-tab active" id="user-tab-users">
+            <div class="panel-toolbar" style="margin-top:14px">
+              <div class="toolbar-left">
+                <input type="text" placeholder="Search users..." style="width:220px" oninput="filterUsers(this.value)"/>
+                <select><option>All Roles</option><option>Admin</option><option>Curator</option><option>Reviewer</option><option>Technical</option><option>Rights Manager</option><option>Producer</option></select>
+              </div>
+              <div class="toolbar-right"><button class="btn btn-sm btn-primary" onclick="showModal('modal-invite')">Invite User</button></div>
+            </div>
+            <div class="table-wrap mt-3"><table class="data-table"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Region</th><th>Status</th><th>Last Login</th><th>Actions</th></tr></thead><tbody id="users-tbody"></tbody></table></div>
+          </div>
+          <div class="user-tab" id="user-tab-permissions">
+            <div class="card mt-3">
+              <div class="card-header"><span class="card-title">Role Permission Matrix</span><button class="btn btn-sm btn-primary" onclick="savePermissions()">Save Changes</button></div>
+              <div class="table-wrap"><table class="data-table" id="permission-matrix"></table></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /panels-container -->
+  </main>
+</div>
+
+<!-- NOTIFICATIONS -->
+<div id="notification-panel" class="notif-panel hidden">
+  <div class="notif-panel-header"><span>Notifications</span><button onclick="closeNotifications()">Close</button></div>
+  <div class="notif-list">
+    <div class="notif-item unread"><div class="notif-dot"></div><div><p><strong>Amira Hassan</strong> approved "AI Governance Frameworks" clip</p><span>2 min ago</span></div></div>
+    <div class="notif-item unread"><div class="notif-dot"></div><div><p>Processing failed: <strong>AI4IA-2021-MAIN-FR-018.mp4</strong></p><span>1 hr ago</span></div></div>
+    <div class="notif-item unread"><div class="notif-dot"></div><div><p>Consent reminder: <strong>47 speakers</strong> still pending</p><span>3 hr ago</span></div></div>
+    <div class="notif-item"><div class="notif-dot read"></div><div><p>Storyline "Education Across Borders" submitted for WGIA review</p><span>Yesterday</span></div></div>
+    <div class="notif-item"><div class="notif-dot read"></div><div><p>Bi-weekly report Jun 1–7 ready for download</p><span>2 days ago</span></div></div>
+  </div>
+  <button class="btn btn-outline btn-full" onclick="closeNotifications()">Mark All as Read</button>
+</div>
+
+<!-- MODAL: Review Clip (with checklist) -->
+<div id="modal-clip-review" class="modal-overlay hidden">
+  <div class="modal-box modal-wide">
+    <div class="modal-header"><span id="modal-clip-title">Review Clip</span><button onclick="closeModal('modal-clip-review')">Close</button></div>
+    <div class="clip-review-body">
+      <div class="clip-preview-area"><div class="clip-thumb-placeholder"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div>
+      <div class="clip-review-meta">
+        <div class="meta-row"><span>Speaker</span><strong id="cr-speaker">—</strong></div>
+        <div class="meta-row"><span>Duration</span><strong id="cr-duration">—</strong></div>
+        <div class="meta-row"><span>Theme</span><strong id="cr-theme">—</strong></div>
+        <div class="meta-row"><span>Year</span><strong id="cr-year">—</strong></div>
+        <div class="meta-row"><span>Consent</span><strong id="cr-consent">—</strong></div>
+      </div>
+    </div>
+
+    <!-- Consent Block Warning -->
+    <div id="consent-block-warning" class="consent-block-warning hidden">
+      Consent clearance required before this clip can be approved. Contact the Rights Manager.
+    </div>
+
+    <!-- Review Checklist -->
+    <div class="review-checklist-section">
+      <div class="rcl-header">Editorial Review Checklist — all items must be confirmed before approval</div>
+      <div class="review-checklist" id="review-checklist">
+        <label class="rcl-item"><input type="checkbox" onchange="updateChecklistState()"/> Transcript is accurate and complete</label>
+        <label class="rcl-item"><input type="checkbox" onchange="updateChecklistState()"/> Speaker attribution is correct</label>
+        <label class="rcl-item"><input type="checkbox" onchange="updateChecklistState()"/> Context is not distorted or misleading</label>
+        <label class="rcl-item"><input type="checkbox" onchange="updateChecklistState()"/> Theme and chapter assignment is correct</label>
+        <label class="rcl-item" id="rcl-consent-item"><input type="checkbox" id="rcl-consent-check" onchange="updateChecklistState()"/> Consent is cleared for this clip</label>
+        <label class="rcl-item"><input type="checkbox" onchange="updateChecklistState()"/> Captions or transcript are accessible</label>
+        <label class="rcl-item"><input type="checkbox" onchange="updateChecklistState()"/> No sensitive or misleading edit present</label>
+        <label class="rcl-item"><input type="checkbox" onchange="updateChecklistState()"/> Editorial note has been added</label>
+      </div>
+      <div class="checklist-progress" id="checklist-progress">0 / 8 items confirmed</div>
+    </div>
+
+    <div class="form-group mt-3">
+      <label>Reviewer Comment</label>
+      <textarea rows="2" id="reviewer-comment" placeholder="Add approval note, change request, or rejection reason..."></textarea>
+    </div>
+
+    <!-- Decision Log -->
+    <div class="decision-log-section">
+      <div class="rcl-header">Decision History</div>
+      <div class="decision-log" id="decision-log">
+        <div class="dl-item"><span class="dl-badge approved">Approved</span><span>Dr. Amira Hassan</span><span>Jun 5, 2026</span><span style="color:var(--text-muted)">Initial transcript reviewed, AI confidence verified</span></div>
+        <div class="dl-item"><span class="dl-badge changes">Changes</span><span>Sofia Kaur</span><span>Jun 3, 2026</span><span style="color:var(--text-muted)">Requested speaker attribution fix</span></div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-danger" onclick="rejectClip()">Reject</button>
+      <button class="btn btn-outline" onclick="requestClipChanges()">Request Changes</button>
+      <button class="btn btn-success" id="approve-btn-modal" onclick="approveClip()" disabled>Approve (checklist incomplete)</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Milestone -->
+<div id="modal-milestone" class="modal-overlay hidden">
+  <div class="modal-box">
+    <div class="modal-header"><span>Add Milestone</span><button onclick="closeModal('modal-milestone')">Close</button></div>
+    <div class="form-group"><label>Milestone Title</label><input type="text" placeholder="e.g. Relay T4 Complete"/></div>
+    <div class="form-row-2"><div class="form-group"><label>Target Date</label><input type="date"/></div><div class="form-group"><label>Team</label><select><option>Editorial</option><option>Technical</option><option>Rights</option><option>Production</option></select></div></div>
+    <div class="form-group"><label>Notes</label><textarea rows="2" placeholder="Success criteria..."></textarea></div>
+    <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('modal-milestone')">Cancel</button><button class="btn btn-primary" onclick="saveMilestone()">Save</button></div>
+  </div>
+</div>
+
+<!-- MODAL: Invite User -->
+<div id="modal-invite" class="modal-overlay hidden">
+  <div class="modal-box">
+    <div class="modal-header"><span>Invite User</span><button onclick="closeModal('modal-invite')">Close</button></div>
+    <div class="form-group"><label>Full Name</label><input type="text" placeholder="Dr. Jane Smith"/></div>
+    <div class="form-group"><label>Email</label><input type="email" placeholder="jane@org.org"/></div>
+    <div class="form-group"><label>Role</label><select><option>Admin</option><option>Sponsor</option><option>Reviewer</option><option>Technical</option><option>Curator</option><option>Rights Manager</option><option>Producer</option><option>Policy Team</option></select></div>
+    <div class="form-group"><label>Organisation</label><input type="text" placeholder="UNESCO / WGIA / etc."/></div>
+    <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('modal-invite')">Cancel</button><button class="btn btn-primary" onclick="sendInvite()">Send Invite</button></div>
+  </div>
+</div>
+
+<!-- MODAL: Narration/Synthesis Editor -->
+<div id="modal-narration" class="modal-overlay hidden">
+  <div class="modal-box modal-wide">
+    <div class="modal-header"><span id="narration-modal-title">Edit Synthesis Card</span><button onclick="closeModal('modal-narration')">Close</button></div>
+    <div class="form-group"><label>Card Title</label><input type="text" id="narration-title" value="AI Synthesis: Cross-cutting Governance Insights"/></div>
+    <div class="form-group"><label>Script / Narration Text</label><textarea rows="5" id="narration-script">Across AI4IA editions 2019–2024, a consistent pattern emerges: governance frameworks vary by region, but converge on three principles — transparency, accountability, and human oversight. This synthesis connects voices from Africa, Europe, Asia, and the Americas into one coherent governance narrative.</textarea></div>
+    <div class="form-group"><label>Source Clips Referenced</label><input type="text" placeholder="e.g. V001, V009, V018" value="V001, V009, V018"/></div>
+    <div class="form-group"><label>AI Prompt Used</label><textarea rows="2" style="font-family:monospace;font-size:11.5px">Summarise the key governance themes from clips V001, V009, V018. Identify common principles across EU, Africa, and UNESCO perspectives. Keep under 150 words.</textarea></div>
+    <div class="form-group"><label>Reviewer Notes</label><textarea rows="2" placeholder="Any editorial notes on this synthesis..."></textarea></div>
+    <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('modal-narration')">Cancel</button><button class="btn btn-primary" onclick="saveNarration()">Save Card</button></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast-container"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
